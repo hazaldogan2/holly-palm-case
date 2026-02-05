@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'features/product/ui/product_detail_screen.dart';
-import 'product_provider.dart';
 import 'features/product/data/shopify_service.dart';
 import 'features/product/models/product_model.dart';
+import 'package:holly_palm/features/product/state/product_notifier.dart';
+import 'package:holly_palm/features/product/state/product_state.dart';
 
 void main() {
   runApp(const ProviderScope(child: HollyPalmApp()));

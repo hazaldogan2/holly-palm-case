@@ -25,7 +25,7 @@ class Product {
       vendor: map['vendor'] ?? '',
       descriptionHtml: map['descriptionHtml'] ?? '',
       // Resimleri liste olarak çekme
-      images: (map['images']['edges'] as List?)
+      images: (map['images']?['edges'] as List?)
           ?.map((e) => e['node']['url'] as String)
           .toList() ?? [],
       // Varyantları modele dönüştürme

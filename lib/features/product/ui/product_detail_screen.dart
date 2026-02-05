@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
 import 'package:holly_palm/features/product/ui/widgets/product_image_slider.dart';
-import '../../../product_provider.dart';
+import 'package:holly_palm/features/product/state/product_notifier.dart';
+import 'package:holly_palm/features/product/state/product_state.dart';
 
 class ProductDetailScreen extends ConsumerWidget {
   const ProductDetailScreen({super.key});

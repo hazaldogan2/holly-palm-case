@@ -1,56 +1,16 @@
 import 'package:graphql_flutter/graphql_flutter.dart';
 import '../models/product_model.dart';
+import '../core/shopify_client.dart';
+import 'queries.dart';
 
 class ShopifyService {
-  // Client direkt burada tanımlandı, dosya yolu hatalarını giderilmiş oldu.
-  static GraphQLClient getClient() {
-    final HttpLink httpLink = HttpLink(
-      'https://hollypalm-test.myshopify.com/api/2024-01/graphql.json',
-    );
-
-    final AuthLink authLink = AuthLink(
-      getToken: () async => '00e75e3bfd60f9cbb0d4f357c372d2b0',
-      headerKey: 'X-Shopify-Storefront-Access-Token',
-    );
-
-    final Link link = authLink.concat(httpLink);
-
-    return GraphQLClient(
-      cache: GraphQLCache(),
-      link: link,
-    );
-  }
-
-  final GraphQLClient _client = getClient();
+  // Client'ı core katmanından alıyor (token/url değişirse tek yerden yönetilir)
+  final GraphQLClient _client = ShopifyClient.getClient();
 
   Future<Product> fetchFirstProduct() async {
-    const String getFirstProductQuery = r'''
-      query {
-        products(first: 1) {
-          edges {
-            node {
-              id
-              title
-              vendor
-              descriptionHtml
-              images(first: 5) { edges { node { url } } }
-              variants(first: 10) {
-                edges {
-                  node {
-                    id
-                    title
-                    availableForSale
-                    price { amount currencyCode }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    ''';
-
+    // Sorguyu çağırır
     final QueryOptions options = QueryOptions(document: gql(getFirstProductQuery));
+
     final QueryResult result = await _client.query(options);
 
     if (result.hasException) {
@@ -58,13 +18,16 @@ class ShopifyService {
     }
 
     final List? edges = result.data?['products']['edges'];
-    if (edges == null || edges.isEmpty) throw Exception("Mağazada ürün bulunamadı.");
+
+    if (edges == null || edges.isEmpty) {
+      throw Exception("Mağazada gösterilecek ürün bulunamadı.");
+    }
 
     final data = edges[0]['node'];
     return Product.fromMap(data);
   }
 
-  // Liste için metod - gerekirse diye.
+  // İleride liste çekmek için
   Future<List<Product>> fetchAllProducts() async {
     return [];
   }
